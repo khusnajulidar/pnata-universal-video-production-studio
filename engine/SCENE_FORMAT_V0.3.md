@@ -1,6 +1,6 @@
-# Scene Project Format v0.3 — Milestones A, B, and C
+# Scene Project Format v0.3 — Milestones A to F
 
-The v0.3 manifest is validated metadata. Milestone B adds reusable Pillow layout primitives; it does not yet provide a complete v0.3 video renderer.
+The v0.3 manifest is validated metadata for the Pillow/FFmpeg 2D renderer and production pipeline added in Milestone F. This document also describes the layout, timeline, audio and QC behavior introduced in Milestones B to E.
 
 ## Project
 Required: `version: "0.3"`, title, canvas width/height, fps, duration, policy, assets, scenes. Optional audio_tracks defaults to empty.
@@ -19,7 +19,7 @@ Scenes have unique IDs, positive duration, visual_reviewed_policy_compliant=true
 - `error`: fail when content does not fit (default).
 - `clip`: return only visible lines and mark the layout as clipped.
 - `shrink_to_fit`: reduce font size only down to the required `min_font_size`; otherwise fail.
-Font paths are tried in declared order. If none resolve, Pillow's default font is used. The caller should provide reviewed/licensed font assets and paths.
+Font paths are tried in declared order. If none resolve, common system fonts (Arial on Windows, DejaVu Sans or Liberation Sans on Linux) are tried, and Pillow's built-in default font is used only as a last-resort fallback. The caller should provide reviewed/licensed font assets and paths.
 
 `draw_text_layout` draws the measured layout. `fit_image` implements:
 - `contain`: preserves the complete image and adds transparent padding.
@@ -31,10 +31,10 @@ These are layout primitives, not visual review or policy certification. Complex 
 ## Timeline and captions — Milestone C
 Scenes are sequenced in manifest order. Each scene's duration defines its global time window; transitions do not shorten or overlap these windows. Layer and caption start/end values are scene-local seconds and use half-open visibility intervals [start, end). The timeline helper maps them to project-global time and provides deterministic frame quantization.
 
-Optional project safe_margins uses normalized fractions (left/right/top/bottom); defaults are 0.05 on every edge. Optional scene captions are timed cues with unique per-scene id, text, normalized x/y/width/height, and font_size. Cues must remain within scene duration and configured safe margins. The module validates and exposes cues; it does not yet render captions or export subtitle files.
+Optional project safe_margins uses normalized fractions (left/right/top/bottom); defaults are 0.05 on every edge. Optional scene captions are timed cues with unique per-scene id, text, normalized x/y/width/height, and font_size. Cues must remain within scene duration and configured safe margins. The module validates and exposes cues; captions are rendered by the Milestone F renderer, and subtitle file export is not included.
 
 ## Reviewed audio — Milestone D
-Audio assets declare `narration`, `sfx`, or `natural_ambience`, with cleared rights and policy review. Tracks require `reviewed_non_musical=true` (human attestation, not automated semantic detection). Timing fields are project-global seconds: `start`, optional source `in_point`, `duration`, `gain_db` (-60 to +12), optional `fade_in`/`fade_out`, and `loop=false`. FFprobe verifies an audio stream and source duration. The mixer writes 48 kHz stereo PCM WAV, mixes overlaps without automatic loudness normalization, and produces exact-duration silence when no tracks exist. This standalone mix is not yet muxed into v0.3 video output.
+Audio assets declare `narration`, `sfx`, or `natural_ambience`, with cleared rights and policy review. Tracks require `reviewed_non_musical=true` (human attestation, not automated semantic detection). Timing fields are project-global seconds: `start`, optional source `in_point`, `duration`, `gain_db` (-60 to +12), optional `fade_in`/`fade_out`, and `loop=false`. FFprobe verifies an audio stream and source duration. The mixer writes 48 kHz stereo PCM WAV, mixes overlaps without automatic loudness normalization, and produces exact-duration silence when no tracks exist. At this milestone the mix is standalone; the Milestone F pipeline muxes it into the video when audio tracks are declared.
 
 ## QC and release gate — Milestone E
 `pnata-qc-v3` compares rendered media metadata with project dimensions, FPS, and duration. Specify expected audio stream presence using `--expect-audio` or `--expect-no-audio`; otherwise that check remains not checked. The release gate requires all human review fields (`content_accuracy`, `rights_and_provenance`, `visual_policy`, `audio_policy`, `visual_quality`, `audio_quality`, `final_playback`) to explicitly equal `pass`. A pending or failed item blocks release. Technical QC cannot certify audio semantics, visuals, factual correctness, or rights.
