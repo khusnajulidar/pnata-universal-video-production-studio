@@ -87,7 +87,7 @@ pytest -q
 
 ## Scene formats
 - [v0.2 format](SCENE_FORMAT_V0.2.md) and [v0.2 schema](schema/scene-project-v0.2.schema.json).
-- [v0.3 Milestones A–C format](SCENE_FORMAT_V0.3.md) and [v0.3 schema](schema/scene-project-v0.3.schema.json).
+- [v0.3 scene format (Milestones A to F)](SCENE_FORMAT_V0.3.md) and [v0.3 schema](schema/scene-project-v0.3.schema.json).
 - [v0.3 implementation specification](V0.3_SPEC.md).
 
 ## Backend boundaries
