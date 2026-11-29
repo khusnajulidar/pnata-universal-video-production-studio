@@ -1,6 +1,6 @@
 # P'Nata Universal Video Production Studio
 
-**Status:** Universal Skill v0.1.0 + Production Engine v0.1 baseline / v0.2 animated 2D renderer  
+**Status:** Universal Skill v0.1.0 + Production Engine (v0.1 baseline, v0.2 animated 2D renderer, v0.3 end-to-end 2D pipeline in Milestones A to F; release packaging planned)  
 **Architecture:** Universal Core + Specialized Production Profiles + capability-aware backends  
 **Mode:** Automatic, with escalation for material decisions  
 **Delivery target:** MP4 + project/source + assets + QC report when runtime permits
@@ -38,5 +38,10 @@ Select one primary profile and normally up to two supporting profiles. Hybrid pr
 - [Engine overview](engine/README.md)
 - [v0.2 scene format](engine/SCENE_FORMAT_V0.2.md)
 - [v0.2 JSON Schema](engine/schema/scene-project-v0.2.schema.json)
+- [v0.3 scene format](engine/SCENE_FORMAT_V0.3.md)
+- [v0.3 JSON Schema](engine/schema/scene-project-v0.3.schema.json)
+- [v0.3 implementation specification](engine/V0.3_SPEC.md)
 
 The v0.2 renderer adds deterministic 2D layers, keyframes/easing, and cut/dissolve transitions. It is **not** a universal video editor: each profile must be matched to an actually available backend. See the engine limitations before assigning work.
+
+The v0.3 pipeline adds strict project validation, timed captions, reviewed non-musical audio, technical QC, and a human-gated release check on top of a Pillow/FFmpeg 2D compositor. Release packaging is not implemented yet, and no automated check certifies religious, visual-policy, or rights compliance; human review remains mandatory.
