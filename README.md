@@ -37,9 +37,9 @@ Select one primary profile and normally up to two supporting profiles. Hybrid pr
 ## Production Engine
 - [Engine overview](engine/README.md)
 - [v0.2 scene format](engine/SCENE_FORMAT_V0.2.md)
-- [v0.2 JSON Schema](engine/schema/scene-project-v0.2.schema.json)
+- [v0.2 JSON Schema](engine/pnata_engine/schema/scene-project-v0.2.schema.json)
 - [v0.3 scene format](engine/SCENE_FORMAT_V0.3.md)
-- [v0.3 JSON Schema](engine/schema/scene-project-v0.3.schema.json)
+- [v0.3 JSON Schema](engine/pnata_engine/schema/scene-project-v0.3.schema.json)
 - [v0.3 implementation specification](engine/V0.3_SPEC.md)
 
 The v0.2 renderer adds deterministic 2D layers, keyframes/easing, and cut/dissolve transitions. It is **not** a universal video editor: each profile must be matched to an actually available backend. See the engine limitations before assigning work.
