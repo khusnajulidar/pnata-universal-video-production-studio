@@ -13,7 +13,7 @@ Scene project JSON → strict structural/policy validation → keyframe evaluati
 - `render_v2.py`: deterministic 2D layer compositor, transforms, dissolve transitions, frame sequence and FFmpeg encoding.
 - `render_v2_cli.py`: command-line entry point.
 - `backends.py`: explicit capability declarations and limitations.
-- `schema/scene-project-v0.2.schema.json`: machine-readable interchange schema.
+- `pnata_engine/schema/scene-project-v0.2.schema.json`: machine-readable interchange schema.
 - `tests/test_scene_v2.py`: interpolation, easing, clamp, policy and fixture tests.
 
 ## v0.2 capability envelope
