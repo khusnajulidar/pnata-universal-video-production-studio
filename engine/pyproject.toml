@@ -24,3 +24,6 @@ pnata-capabilities = "pnata_engine.capabilities_cli:main"
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["pnata_engine*"]
+
+[tool.setuptools.package-data]
+pnata_engine = ["schema/*.json"]

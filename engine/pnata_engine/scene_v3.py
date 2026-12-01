@@ -1,19 +1,24 @@
 """Strict v0.3 project and policy validation. No rendering is performed here."""
 import json
+from importlib import resources
 from pathlib import Path
 from jsonschema import Draft202012Validator
 from .timeline_v3 import TimelineV3Error, validate_timeline
 
-_SCHEMA_PATH=Path(__file__).resolve().parents[1]/"schema"/"scene-project-v0.3.schema.json"
+_SCHEMA_NAME="scene-project-v0.3.schema.json"
 class SceneV3Error(ValueError):
     """Invalid or unsafe v0.3 project."""
+
+def _load_schema():
+    try: return json.loads((resources.files("pnata_engine")/"schema"/_SCHEMA_NAME).read_text(encoding="utf-8"))
+    except (OSError,json.JSONDecodeError) as exc: raise SceneV3Error(f"Cannot load packaged schema {_SCHEMA_NAME}: {exc}") from exc
 
 def validate_scene_project(path):
     project_path=Path(path).resolve()
     if not project_path.is_file(): raise SceneV3Error(f"Project not found: {project_path}")
     try: project=json.loads(project_path.read_text(encoding="utf-8"))
     except (OSError,json.JSONDecodeError) as exc: raise SceneV3Error(f"Cannot read project JSON: {exc}") from exc
-    schema=json.loads(_SCHEMA_PATH.read_text(encoding="utf-8"))
+    schema=_load_schema()
     Draft202012Validator.check_schema(schema)
     errors=sorted(Draft202012Validator(schema).iter_errors(project),key=lambda e:list(map(str,e.absolute_path)))
     if errors:
