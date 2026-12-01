@@ -1,15 +1,17 @@
 # PROJECT_STATUS.md
 
-Last verified: 2026-11-30. Branch: `feat/production-engine-v0.1.0`. Verified against commit `1130ec6` (documentation sync). `main` is at `ca360a8` (initial v0.1.0 commit) and has not been modified; there are no pull requests.
+Last verified: 2026-12-01 (schema packaging evidence; everything else was last audited on 2026-11-30). Branch: `feat/production-engine-v0.1.0`. Evidence recorded against commit `c33f70d` (CI packaging job). `main` is at `ca360a8` (initial v0.1.0 commit) and has not been modified; there are no pull requests.
 
 Status terms (see `AGENTS.md`): Planned, In progress, Implemented, Locally verified, CI verified, Visually accepted, Released. Nothing in this repository is Released.
 
 ## How this was verified
 
 - Repository structure, documentation, the CI workflow `.github/workflows/engine-tests.yml` and the key modules `scene_v3.py`, `pipeline_v3.py`, `qc_v3.py`, `layout_v3.py` and `pipeline_v3_cli.py` were read on GitHub during an audit on 2026-11-30.
-- Test counts and CI run numbers below come from the project owner's local runs and the project handover notes. The audit did not run the tests itself.
+- Test counts and CI run numbers for Milestones A to F come from the project owner's local runs and the project handover notes. The audit did not run the tests itself.
 - The project owner confirmed that the CI runs for commit `9bfc08f` (run 46071079898) and for the documentation commits `a21aa63` and `1130ec6` succeeded.
-- Last known full local test result: 69 passed (owner, at `9bfc08f`). Later commits changed documentation and `.gitignore` only.
+- The project owner reported that CI succeeded for commits `7762e2b`, `6b91e1c` and `6784536`, and that the GitHub commit status of `c33f70d` is Success. The logs of the individual jobs of `c33f70d` were not reviewed.
+- The schema packaging evidence (the D4 row below) was observed in command output pasted by the owner on 2026-12-01, on a Windows computer with Python 3.14.6 and FFmpeg 9.1. CI runs on Linux with Python 3.11.
+- Last known full local test result: 73 passed (owner, 2026-12-01, at `c33f70d`): the 69 earlier tests plus 4 new schema packaging tests.
 
 ## Milestone status
 
@@ -23,6 +25,7 @@ Status terms (see `AGENTS.md`): Planned, In progress, Implemented, Locally verif
 | D | Reviewed audio | Locally verified, CI verified | 52 tests; CI run 46033593603 (recorded) |
 | E | Technical QC and release gate | Locally verified, CI verified | 63 tests; CI run 46034549940 (recorded) |
 | F | End-to-end pipeline (`pnata-render-v3`, `pnata-produce-v3`) | Locally verified, CI verified, Visually accepted | 69 tests; CI run 46071079898; owner accepted the 6 s, 720x1280, 24 FPS render of `examples/v03-validation/project.json` |
+| D4 | Schema packaging fix (maintenance item before Milestone G) | Locally verified, CI verified | Before the fix, `pnata-validate-v3` failed on a regular install with FileNotFoundError (owner report). Commit `6784536` moved the v0.2 and v0.3 schemas to `engine/pnata_engine/schema/`, declared them as package data in `pyproject.toml` and made `scene_v3.py` load them through `importlib.resources` with a clear error. Commit `5e8e7f0` added 4 tests (`engine/tests/test_schema_packaging.py`). Commit `c33f70d` added the CI job `packaging`. Local, 2026-12-01: 73 tests passed; a regular (non-editable) install in a clean virtual environment loaded `pnata_engine` from `site-packages`, found both schemas, and `pnata-validate-v3` returned VALID when run from another folder. CI: success reported for `6784536`; commit status Success reported for `c33f70d` |
 | G | Release packaging and reproducibility | Planned | Design not yet approved; see `ROADMAP.md` |
 
 ## What the engine is and is not
@@ -36,18 +39,18 @@ Status terms (see `AGENTS.md`): Planned, In progress, Implemented, Locally verif
 
 ## Known gaps and risks
 
-These come from reading the code and have not been proven by tests. They need decisions before or during Milestone G.
+These come from reading the code and have not been proven by tests, except where an item says it is resolved. They need decisions before or during Milestone G.
 
 1. **Review records are not bound to a file.** The release gate accepts seven plain `pass` strings with no reviewer name, date, notes or checksum of the reviewed video, so a review could be reused for a different render. `engine/examples/v03-validation/reviews-pass.json` is a test fixture, not a real review, and is used by the CI smoke test.
 2. **Asset provenance is thin.** Assets carry only `rights_status` and `policy_reviewed`. There are no source, license or checksum fields, which a source ledger would need.
-3. **Schema files are not packaged.** `scene_v3.py` loads the schema from the source tree (`engine/schema/`) and `pyproject.toml` does not declare it as package data. Editable installs and in-repo runs work; a non-editable install may fail to find the schema (not tested).
+3. **Schema packaging (resolved, decision D4).** The schema files were not packaged, and a regular install could not find them. Fixed in `6784536`; see the D4 row above. Links in `README.md`, `engine/README.md` and `engine/ARCHITECTURE.md` were updated in `e865f2a`, `ea2b158` and `9ea3989`. The `packaging` CI job now installs the package normally in a clean virtual environment and validates the starter project from another folder.
 4. **Font coverage.** Font lookup tries caller paths, Arial, DejaVu Sans and Liberation Sans, then Pillow's default font. Glyph coverage and complex-script shaping (for example connected Arabic letters) are not guaranteed, which matters for Hijaiyah content.
-5. **Two similarly named schema folders.** `engine/schema/` holds the v0.2 and v0.3 schemas; `engine/schemas/` holds the older v0.1 project schema.
-6. **Minor code notes:** an unused `shutil` import in `pipeline_v3.py`; an unused variable in `qc_v3.py`; intermediate files (`.video-only.mp4`, `.mix.wav`) are not cleaned up when a run fails midway; `release_gate` reports `technical_status: "fail"` even when technical QC was incomplete.
+5. **Two similarly named schema folders.** `engine/pnata_engine/schema/` now holds the v0.2 and v0.3 schemas (moved in `6784536`); `engine/schemas/` holds the older v0.1 project schema. They are not consolidated yet.
+6. **Minor code notes:** an unused `shutil` import in `pipeline_v3.py`; an unused variable in `qc_v3.py`; intermediate files (`.video-only.mp4`, `.mix.wav`) are not cleaned up when a run fails midway; `release_gate` reports `technical_status: "fail"` even when technical QC was incomplete; `engine/build/`, created by a regular `pip install ./engine`, is not covered by `.gitignore`.
 
 ## Not yet audited
 
-`render_v3.py`, `audio_v3.py`, `timeline_v3.py`, the test files, `SKILL.md`, `references/`, `templates/` and `adapters/` have not been reviewed line by line. The runtime capability detector (`pnata-capabilities`) has not been run in this audit.
+`render_v3.py`, `audio_v3.py`, `timeline_v3.py`, the test files (except the new `test_schema_packaging.py`, which was reviewed when it was added), `SKILL.md`, `references/`, `templates/` and `adapters/` have not been reviewed line by line. The runtime capability detector (`pnata-capabilities`) has not been run in this audit.
 
 ## Maintaining this file
 
