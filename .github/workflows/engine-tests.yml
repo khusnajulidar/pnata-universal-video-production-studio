@@ -38,3 +38,34 @@ jobs:
         run: |
           pnata-render-v2 examples/v02-motion/project.json -o dist/v02-smoke.mp4 --qc dist/v02-qc.json
           ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration -of json dist/v02-smoke.mp4
+
+  packaging:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install the package normally (not editable) into a clean virtual environment
+        run: |
+          python -m venv "$RUNNER_TEMP/clean-venv"
+          "$RUNNER_TEMP/clean-venv/bin/python" -m pip install "./engine[validation]"
+      - name: Check that the installed copy is used and the schemas are inside it
+        working-directory: ${{ runner.temp }}
+        run: |
+          "$RUNNER_TEMP/clean-venv/bin/python" - <<'PY'
+          import pnata_engine
+          from importlib import resources
+          path = pnata_engine.__file__
+          print("pnata_engine loaded from:", path)
+          assert "site-packages" in path, "not the installed copy"
+          schema_dir = resources.files("pnata_engine") / "schema"
+          for name in ("scene-project-v0.2.schema.json", "scene-project-v0.3.schema.json"):
+              found = (schema_dir / name).is_file()
+              print(name, "found" if found else "MISSING")
+              assert found, name
+          PY
+      - name: Validate the starter project from another folder
+        working-directory: ${{ runner.temp }}
+        run: |
+          "$RUNNER_TEMP/clean-venv/bin/pnata-validate-v3" "$GITHUB_WORKSPACE/engine/examples/v03-validation/project.json"
