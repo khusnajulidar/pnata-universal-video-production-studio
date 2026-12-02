@@ -7,7 +7,7 @@ name = "pnata-video-engine"
 version = "0.3.0a1"
 description = "Policy-aware FFmpeg starter engine for P'Nata"
 requires-python = ">=3.10"
-dependencies = ["Pillow>=10"]
+dependencies = ["Pillow>=10", "jsonschema>=4.20"]
 
 [project.optional-dependencies]
 validation = ["jsonschema>=4.20", "pytest>=8"]
