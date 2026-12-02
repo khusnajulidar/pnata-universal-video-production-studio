@@ -69,3 +69,11 @@ jobs:
         working-directory: ${{ runner.temp }}
         run: |
           "$RUNNER_TEMP/clean-venv/bin/pnata-validate-v3" "$GITHUB_WORKSPACE/engine/examples/v03-validation/project.json"
+      - name: Install with core dependencies only (no extras) into a second clean virtual environment
+        run: |
+          python -m venv "$RUNNER_TEMP/core-venv"
+          "$RUNNER_TEMP/core-venv/bin/python" -m pip install "./engine"
+      - name: Validate the starter project using core dependencies only
+        working-directory: ${{ runner.temp }}
+        run: |
+          "$RUNNER_TEMP/core-venv/bin/pnata-validate-v3" "$GITHUB_WORKSPACE/engine/examples/v03-validation/project.json"
