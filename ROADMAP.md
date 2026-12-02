@@ -1,6 +1,6 @@
 # ROADMAP.md
 
-Last updated: 2026-12-02. Everything in this file is **Planned** unless `PROJECT_STATUS.md` says otherwise. Nothing here is a promise of delivery dates. Progress is never expressed as a percentage of milestones; it is expressed by the status terms in `AGENTS.md` and by the evidence in `PROJECT_STATUS.md`.
+Last updated: 2026-12-03. Everything in this file is **Planned** unless `PROJECT_STATUS.md` says otherwise. Nothing here is a promise of delivery dates. Progress is never expressed as a percentage of milestones; it is expressed by the status terms in `AGENTS.md` and by the evidence in `PROJECT_STATUS.md`.
 
 ## Principles
 
@@ -97,7 +97,7 @@ These come from the known gaps in `PROJECT_STATUS.md`. They are not bundled with
 - **Done (decision D4):** the schema files are declared as package data so a non-editable install can find them, with tests and a CI job that installs the package normally. Evidence is in `PROJECT_STATUS.md` (row D4).
 - Clarify or consolidate the two schema folders (`engine/pnata_engine/schema/` and `engine/schemas/`) without breaking existing paths.
 - **Done:** `engine/build/` (created by a regular `pip install ./engine`) is covered by `.gitignore` (commit `afcdeb0`).
-- Move `jsonschema` into the core dependencies, because `scene_v3.py` imports it at module level, and add a CI check that installs the package without the `validation` extra and validates the starter project. Found in the G0 audit by reading the code; not yet tested.
+- **Done:** `jsonschema` is a core dependency (commit `7c3378d`), because `scene_v3.py` imports it at module level, and the CI job `packaging` now also installs the package without the `validation` extra and validates the starter project (commit `2551616`). Evidence is in `PROJECT_STATUS.md` (known gap 8).
 - Clean up intermediate files when a pipeline run fails midway.
 - Remove unused imports and variables; make `release_gate` report an incomplete technical check as incomplete rather than failed.
 - Confirm whether `pytest` covers the v0.1 renderer; add a CI smoke step for it if not.
