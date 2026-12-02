@@ -1,6 +1,6 @@
 # ROADMAP.md
 
-Last updated: 2026-12-01. Everything in this file is **Planned** unless `PROJECT_STATUS.md` says otherwise. Nothing here is a promise of delivery dates. Progress is never expressed as a percentage of milestones; it is expressed by the status terms in `AGENTS.md` and by the evidence in `PROJECT_STATUS.md`.
+Last updated: 2026-12-02. Everything in this file is **Planned** unless `PROJECT_STATUS.md` says otherwise. Nothing here is a promise of delivery dates. Progress is never expressed as a percentage of milestones; it is expressed by the status terms in `AGENTS.md` and by the evidence in `PROJECT_STATUS.md`.
 
 ## Principles
 
@@ -22,9 +22,11 @@ Audit the existing package structure and tests, the v0.3 schema, the asset model
 
 Done when: the project owner has approved the design in writing, and `PROJECT_STATUS.md` records which decisions were made.
 
+**Done (2026-12-02):** the design is recorded in `docs/G0-DESIGN.md` and was approved in writing by the project owner. The decisions are recorded in `PROJECT_STATUS.md` (row G). No Milestone G code exists yet.
+
 ### G1. Release package structure
 
-A consistent folder layout produced by a single command. Proposed layout (a proposal, not an existing implementation):
+A consistent folder layout produced by a single command. Approved layout (G0, 2026-12-02; not yet implemented). Asset paths are preserved under `project/` so that the packaged project can be re-run from inside the package:
 
 ```text
 dist/
@@ -32,10 +34,11 @@ dist/
     <project-slug>/
       video/final.mp4
       project/project.json
-      assets/
+      project/<asset relative paths>
       reports/pipeline.qc.json
       reports/review.json
       provenance/sources.json
+      manifest.json
       README.md
       SHA256SUMS.txt
   <project-slug>-release.zip
@@ -93,7 +96,8 @@ These come from the known gaps in `PROJECT_STATUS.md`. They are not bundled with
 
 - **Done (decision D4):** the schema files are declared as package data so a non-editable install can find them, with tests and a CI job that installs the package normally. Evidence is in `PROJECT_STATUS.md` (row D4).
 - Clarify or consolidate the two schema folders (`engine/pnata_engine/schema/` and `engine/schemas/`) without breaking existing paths.
-- Add `engine/build/` (created by a regular `pip install ./engine`) to `.gitignore`.
+- **Done:** `engine/build/` (created by a regular `pip install ./engine`) is covered by `.gitignore` (commit `afcdeb0`).
+- Move `jsonschema` into the core dependencies, because `scene_v3.py` imports it at module level, and add a CI check that installs the package without the `validation` extra and validates the starter project. Found in the G0 audit by reading the code; not yet tested.
 - Clean up intermediate files when a pipeline run fails midway.
 - Remove unused imports and variables; make `release_gate` report an incomplete technical check as incomplete rather than failed.
 - Confirm whether `pytest` covers the v0.1 renderer; add a CI smoke step for it if not.
@@ -124,3 +128,7 @@ These decisions were approved as proposals. They guide the G0 design. D1, D2, D3
 - **D3. Package naming and location.** Approved: `dist/release/<project-slug>/`, with the slug derived from the project title and with collision handling.
 - **D4. Schema packaging.** Approved: done as a separate maintenance item before Milestone G, with its own test, because package reproducibility depends on it. Done: see `PROJECT_STATUS.md` (row D4).
 - **D5. Status values.** Approved: `package_status` is one of complete, incomplete or failed; `release_status` is one of ready or blocked, and ready requires the release gate to pass.
+
+## G0 design decisions approved by the project owner (2026-12-02)
+
+The design in `docs/G0-DESIGN.md` was approved with its eight decisions (section 7 of that file): decisions 1 to 6 and 8 were accepted as recommended. Decision 7, the reviewer name used in review records, was chosen by the owner and is deliberately not recorded in the repository.
