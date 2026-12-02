@@ -1,6 +1,6 @@
 # ROADMAP.md
 
-Last updated: 2026-11-30. Everything in this file is **Planned** unless `PROJECT_STATUS.md` says otherwise. Nothing here is a promise of delivery dates. Progress is never expressed as a percentage of milestones; it is expressed by the status terms in `AGENTS.md` and by the evidence in `PROJECT_STATUS.md`.
+Last updated: 2026-12-01. Everything in this file is **Planned** unless `PROJECT_STATUS.md` says otherwise. Nothing here is a promise of delivery dates. Progress is never expressed as a percentage of milestones; it is expressed by the status terms in `AGENTS.md` and by the evidence in `PROJECT_STATUS.md`.
 
 ## Principles
 
@@ -14,7 +14,7 @@ Last updated: 2026-11-30. Everything in this file is **Planned** unless `PROJECT
 
 Goal: turn a finished production into a complete, inspectable package that another person or agent can verify and re-run.
 
-Depends on: Milestone F (verified and visually accepted) and the schema packaging maintenance item (decision D4). Requires G0 to be approved before any code is written.
+Depends on: Milestone F (verified and visually accepted) and the schema packaging maintenance item (decision D4), which is done and recorded in `PROJECT_STATUS.md`. Requires G0 to be approved before any code is written.
 
 ### G0. Audit and design (prerequisite, no code)
 
@@ -91,8 +91,9 @@ All of the following, with evidence recorded in `PROJECT_STATUS.md`:
 
 These come from the known gaps in `PROJECT_STATUS.md`. They are not bundled with large changes.
 
-- **Before Milestone G (decision D4):** declare the schema files as package data so a non-editable install can find them, with a test that loads the schema from a non-editable install.
-- Clarify or consolidate the two schema folders (`engine/schema/` and `engine/schemas/`) without breaking existing paths.
+- **Done (decision D4):** the schema files are declared as package data so a non-editable install can find them, with tests and a CI job that installs the package normally. Evidence is in `PROJECT_STATUS.md` (row D4).
+- Clarify or consolidate the two schema folders (`engine/pnata_engine/schema/` and `engine/schemas/`) without breaking existing paths.
+- Add `engine/build/` (created by a regular `pip install ./engine`) to `.gitignore`.
 - Clean up intermediate files when a pipeline run fails midway.
 - Remove unused imports and variables; make `release_gate` report an incomplete technical check as incomplete rather than failed.
 - Confirm whether `pytest` covers the v0.1 renderer; add a CI smoke step for it if not.
@@ -116,10 +117,10 @@ The studio is ready for practical use when, for at least one production profile 
 
 ## Decisions approved by the project owner (2026-11-30)
 
-These decisions were approved as proposals. They guide the G0 design; none of them is implemented yet.
+These decisions were approved as proposals. They guide the G0 design. D1, D2, D3 and D5 are not implemented yet; D4 is done (see `PROJECT_STATUS.md`).
 
 - **D1. Review record format.** Approved: a review record with reviewer name, date, notes, the status of each of the seven review items, and the SHA-256 of the reviewed video. The existing plain `reviews.json` stays supported for technical smoke tests, but a package built from it is labeled "review not bound to video" and cannot be reported as release-ready.
 - **D2. Provenance and source ledger.** Approved: a separate `sources.json` keyed by asset id, with origin description, license or rights basis and SHA-256, where every missing field is shown as "not provided". Existing projects keep working unchanged.
 - **D3. Package naming and location.** Approved: `dist/release/<project-slug>/`, with the slug derived from the project title and with collision handling.
-- **D4. Schema packaging.** Approved: done as a separate maintenance item before Milestone G, with its own test, because package reproducibility depends on it.
+- **D4. Schema packaging.** Approved: done as a separate maintenance item before Milestone G, with its own test, because package reproducibility depends on it. Done: see `PROJECT_STATUS.md` (row D4).
 - **D5. Status values.** Approved: `package_status` is one of complete, incomplete or failed; `release_status` is one of ready or blocked, and ready requires the release gate to pass.
