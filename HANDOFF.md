@@ -1,22 +1,23 @@
 # HANDOFF.md
 
-How to resume work on this project. Last updated: 2026-12-01. This file is a short guide; the details live in the files it points to. When this file and `PROJECT_STATUS.md` disagree, trust `PROJECT_STATUS.md` and the git history, then fix this file.
+How to resume work on this project. Last updated: 2026-12-03. This file is a short guide; the details live in the files it points to. When this file and `PROJECT_STATUS.md` disagree, trust `PROJECT_STATUS.md` and the git history, then fix this file.
 
 ## 1. Read these first, in this order
 
 1. `AGENTS.md`: the absolute P'Nata policy and the working rules. Never relaxed.
 2. `PROJECT_STATUS.md`: what is verified, what is not, and the known gaps.
 3. `ROADMAP.md`: the plan for Milestone G and later work, and the decisions the project owner has approved.
-4. `engine/README.md`, `engine/V0.3_SPEC.md`, `engine/SCENE_FORMAT_V0.3.md`: how the engine works.
-5. Root `README.md` and `SKILL.md`: the skill itself, its profiles and references.
+4. `docs/G0-DESIGN.md`: the approved audit and design for Milestone G.
+5. `engine/README.md`, `engine/V0.3_SPEC.md`, `engine/SCENE_FORMAT_V0.3.md`: how the engine works.
+6. Root `README.md` and `SKILL.md`: the skill itself, its profiles and references.
 
 ## 2. Where the project stands
 
 - Engine Milestones A to F are implemented, locally verified and CI verified; Milestone F is also visually accepted. Nothing is Released.
-- The schema packaging maintenance item (decision D4) is done: the schemas now live in `engine/pnata_engine/schema/` and are loaded as package resources. Evidence is in `PROJECT_STATUS.md` (row D4). A CI job named `packaging` installs the package normally in a clean virtual environment and validates the starter project from another folder.
-- Milestone G (release packaging and reproducibility) is Planned. Its design is not yet approved.
-- Decisions D1 to D5 in `ROADMAP.md` are approved by the project owner and guide the G0 design. D1, D2, D3 and D5 are not implemented yet.
-- Next actions, in order: (a) the owner checks the CI results of the latest commit on GitHub (see section 6), then (b) the small maintenance items listed in `ROADMAP.md`, each as its own change, then (c) G0, the audit and design for Milestone G, which must be presented to the project owner for approval before any G code is written.
+- The schema packaging item (decision D4) is done: the schemas live in `engine/pnata_engine/schema/` and are loaded as package resources. A CI job named `packaging` installs the package normally in a clean virtual environment and validates the starter project from another folder.
+- `jsonschema` is now a core dependency, and the `packaging` job also installs without the `validation` extra and validates the starter project. `engine/build/` is covered by `.gitignore`. Evidence is in `PROJECT_STATUS.md`.
+- Milestone G0 (audit and design) is done: the design in `docs/G0-DESIGN.md` was approved in writing by the project owner on 2026-12-02. No Milestone G code exists yet.
+- Next actions, in order: (a) G1a, the pure package layout logic (slug rules, path rules, layout constants, manifest skeleton) with tests first; (b) G1b, a minimal `pnata-package-v3` command that creates an empty package skeleton. Each step starts from a small written plan that the owner approves before any code is written.
 
 ## 3. Before you change anything
 
@@ -40,7 +41,7 @@ python -m pip install -e ".[validation]"
 pytest -q
 ```
 
-The last full local result known to the project is 73 passed (2026-12-01): the 69 earlier tests plus 4 schema packaging tests. Useful commands from the `engine` folder:
+The last full local result known to the project is 73 passed (2026-12-01). Useful commands from the `engine` folder:
 
 ```cmd
 pnata-capabilities
@@ -50,32 +51,34 @@ pnata-render-v3 examples/v03-validation/project.json --output dist/animated-demo
 
 `pnata-produce-v3` exits with code 2 while the release gate is not ready. This is expected. Render outputs go to `engine/dist/`, which git ignores. Do not delete user outputs.
 
-A regular (non-editable) install builds an `engine/build/` folder that `.gitignore` does not cover yet; do not commit it (see the maintenance items in `ROADMAP.md`).
+A regular (non-editable) install builds an `engine/build/` folder. It is covered by `.gitignore`; do not commit it.
 
 ## 5. How to work with the project owner
 
 - The owner is not a professional programmer and values accuracy over speed. Write to the owner in the language the owner uses (usually Indonesian); repository documents stay in English.
-- Give exact Windows CMD commands, say which folder to run them in, what they do and what output to expect. Give one step at a time when a result decides the next step, and ask for the output.
+- The assistant has no access to the owner's computer. All changes go through exact Windows CMD commands that the owner runs. Say which folder to run them in, what they do and what output to expect. Give one step at a time when a result decides the next step, and ask for the output.
 - Put each command in its own code block. The owner pastes one line, waits for the prompt to return, then pastes the next.
 - Change one file at a time. The owner checks `git --no-pager diff` before each commit. Commit locally first, and push only to `feat/production-engine-v0.1.0` after the owner approves.
-- Do not paste text from a rendered chat view into files: it can add stray backslashes and blank lines. Provide files as downloads, or copy from the raw code block, and verify the result (encoding, line count, headings) before committing.
-- Never state that a test, CI run, render or save succeeded unless you observed it.
+- Provide changed files as downloads with dated names (for example `ROADMAP-2026-12-03.md`), and ask for a `dir` listing of the Downloads folder before copying, so an old download is never copied by mistake. Do not paste text from a rendered chat view into files: it can add stray backslashes and blank lines. Verify the result (encoding, line count, headings) before committing.
+- Never state that a test, CI run, render or save succeeded unless you observed it. The assistant cannot open the GitHub Actions pages; the owner sends a screenshot or the log text.
+- Do not express progress as a percentage.
 
 ## 6. Open items
 
-- The owner checks on GitHub that both CI jobs (`test` and `packaging`) are green for the latest commit, and reports the log lines of the `packaging` job (the `site-packages` path, the two schema `found` lines, and the `VALID:` line). Until then, the CI evidence for a regular install on Linux with Python 3.11 is only a commit status, not job logs.
-- Add `engine/build/` to `.gitignore`.
-- Inspect the leftover `engine\schema` folder that may remain on a local computer next to `engine\pnata_engine\schema` (do not delete it without permission), and decide how to consolidate `engine/schemas/` (the v0.1 schema) with `engine/pnata_engine/schema/`.
-- Present the G0 audit and design for approval (see `ROADMAP.md`).
+- Present the G1a plan for approval, then build G1a and G1b (see section 2).
+- Clarify or consolidate the two schema folders (`engine/pnata_engine/schema/` and `engine/schemas/`, the v0.1 schema) without breaking existing paths. A leftover empty `engine\schema` folder exists on the owner's main computer; do not delete it without permission.
+- CI warning (seen by the owner on a green run): Node.js 20 is deprecated; `actions/checkout@v4` and `actions/setup-python@v5` target Node.js 20 but are forced to run on Node.js 24. Both jobs still pass. Decide separately whether and how to update the action versions; check the current releases first.
+- Clean up intermediate files when a pipeline run fails midway.
+- Remove unused imports and variables; make `release_gate` report an incomplete technical check as incomplete rather than failed.
 - Confirm whether `pytest` covers the v0.1 renderer; add a CI smoke step if it does not.
-- Audit the modules `PROJECT_STATUS.md` lists as not yet audited.
+- Audit the modules `PROJECT_STATUS.md` lists as not yet audited: `render_v3.py`, `audio_v3.py`, `timeline_v3.py`, `layout_v3.py`, `qc_v3_cli.py`, the bodies of the test files, and `reviews-pass.json`.
 - Decide how to handle connected-script (Arabic) shaping before producing Hijaiyah content.
 - Third-party skills and assets: check the license of each one, record its source, and run it through the policy in `AGENTS.md` before use. Read the scripts of any third-party skill before installing it.
 
 ## 7. Safety and privacy
 
-- This repository is public. Never commit tokens, passwords, API keys, personal paths or personal email addresses.
-- Commits should use the owner's GitHub noreply address, set per repository with `git config user.name` and `git config user.email` (not globally), so that no new personal email address enters the history.
+- This repository is public. Never commit tokens, passwords, API keys, personal paths, personal email addresses or the reviewer's name.
+- Commits use the owner's GitHub noreply address, set per repository with `git config user.name` and `git config user.email` (not globally), so that no new personal email address enters the history.
 - On a shared computer, remove saved GitHub credentials and sign out when the work session ends: open Windows Credential Manager, then Windows Credentials, remove any `git:https://github.com` entry, and sign out of GitHub in the browser. Never ask for a password in chat.
 - Human review is never generated automatically, and no automated check certifies religious, visual-policy or rights compliance.
 
