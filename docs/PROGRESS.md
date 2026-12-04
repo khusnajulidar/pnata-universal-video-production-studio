@@ -1,6 +1,6 @@
 # PROGRESS.md
 
-How progress is counted in this project, and the current checklist. Last updated: 2026-12-03 (repository head `71b90c3`). The evidence behind every status lives in `PROJECT_STATUS.md`; this file only counts it. When the two disagree, `PROJECT_STATUS.md` and the git history win, and this file must be fixed.
+How progress is counted in this project, and the current checklist. Last updated: 2026-12-04 (repository head `4dfc988`). The evidence behind every status lives in `PROJECT_STATUS.md`; this file only counts it. When the two disagree, `PROJECT_STATUS.md` and the git history win, and this file must be fixed.
 
 ## Rules
 
@@ -34,7 +34,7 @@ The criteria are copied from `ROADMAP.md` (acceptance criteria and definition of
 | 15 | Done | Documentation is updated and claims nothing the code cannot support | Planned | no |
 | 16 | Done | `release_status` is ready only when the release gate has passed | Planned | no |
 
-**Milestone G: 1 of 16 criteria met (6%).** Method: rule 2 above, equal weights, as of repository head `71b90c3`.
+**Milestone G: 1 of 16 criteria met (6%).** Method: rule 2 above, equal weights, as of repository head `4dfc988`.
 
 ## Active plan
 
