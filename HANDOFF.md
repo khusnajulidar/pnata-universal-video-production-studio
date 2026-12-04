@@ -8,8 +8,9 @@ How to resume work on this project. Last updated: 2026-12-03. This file is a sho
 2. `PROJECT_STATUS.md`: what is verified, what is not, and the known gaps.
 3. `ROADMAP.md`: the plan for Milestone G and later work, and the decisions the project owner has approved.
 4. `docs/G0-DESIGN.md`: the approved audit and design for Milestone G.
-5. `engine/README.md`, `engine/V0.3_SPEC.md`, `engine/SCENE_FORMAT_V0.3.md`: how the engine works.
-6. Root `README.md` and `SKILL.md`: the skill itself, its profiles and references.
+5. `docs/PROGRESS.md`: how progress is counted, and the current criteria checklist.
+6. `engine/README.md`, `engine/V0.3_SPEC.md`, `engine/SCENE_FORMAT_V0.3.md`: how the engine works.
+7. Root `README.md` and `SKILL.md`: the skill itself, its profiles and references.
 
 ## 2. Where the project stands
 
@@ -56,12 +57,13 @@ A regular (non-editable) install builds an `engine/build/` folder. It is covered
 ## 5. How to work with the project owner
 
 - The owner is not a professional programmer and values accuracy over speed. Write to the owner in the language the owner uses (usually Indonesian); repository documents stay in English.
-- The assistant has no access to the owner's computer. All changes go through exact Windows CMD commands that the owner runs. Say which folder to run them in, what they do and what output to expect. Give one step at a time when a result decides the next step, and ask for the output.
-- Put each command in its own code block. The owner pastes one line, waits for the prompt to return, then pastes the next.
-- Change one file at a time. The owner checks `git --no-pager diff` before each commit. Commit locally first, and push only to `feat/production-engine-v0.1.0` after the owner approves.
-- Provide changed files as downloads with dated names (for example `ROADMAP-2026-12-03.md`), and ask for a `dir` listing of the Downloads folder before copying, so an old download is never copied by mistake. Do not paste text from a rendered chat view into files: it can add stray backslashes and blank lines. Verify the result (encoding, line count, headings) before committing.
-- Never state that a test, CI run, render or save succeeded unless you observed it. The assistant cannot open the GitHub Actions pages; the owner sends a screenshot or the log text.
-- Do not express progress as a percentage.
+- Do the work yourself whenever your environment allows it: read the repository through the GitHub connector, create and edit files, run the checks your own environment can run, analyze failures and update documentation. At the start of a session, check what your environment can really do (code execution, connector read and write access, installed Python packages, network) and never claim access you lack.
+- The owner's computer is reachable only through the owner. Ask for a local action only when it truly needs that computer (for example running the tests on Windows, or updating the local copy with `git pull`). Say why, give one action, put each command in its own code block with the folder and the expected output, and wait for the result. Read-only checks that do not depend on each other may be chained with `&&` in one block.
+- Prepare changes yourself. Show the owner a summary of the diff and ask for approval of that specific push. After approval, push to `feat/production-engine-v0.1.0` through the GitHub connector if it allows writing. Otherwise use the owner's CMD flow: changed files as downloads with dated names, a `dir` listing of the Downloads folder before copying, `git --no-pager diff`, a local commit, the pre-push check (`git status -sb` and `git diff origin/feat/production-engine-v0.1.0 --stat`), then `git push origin feat/production-engine-v0.1.0` without `--force`. Never push to `main`, never force-push, never delete anything without permission.
+- After the first push through the connector, check the commit's author and committer metadata and make sure no personal email address appears; then tell the owner to run `git pull` before touching local files again.
+- Do not paste text from a rendered chat view into files: it can add stray backslashes and blank lines. Verify the result (encoding, line count, headings) before committing.
+- Tests you run in your own environment are a pre-check. Results from the owner's computer and from CI are the evidence recorded in `PROJECT_STATUS.md`. Never state that a test, CI run, render or save succeeded unless you observed it. The assistant cannot open the GitHub Actions pages; the owner sends a screenshot or the log text.
+- Report progress as `docs/PROGRESS.md` defines: status terms and criteria counts written "n of m", with the method. Never give a percentage without that basis, and never an overall project percentage.
 
 ## 6. Open items
 

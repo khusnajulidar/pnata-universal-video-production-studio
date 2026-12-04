@@ -1,6 +1,6 @@
 # ROADMAP.md
 
-Last updated: 2026-12-03. Everything in this file is **Planned** unless `PROJECT_STATUS.md` says otherwise. Nothing here is a promise of delivery dates. Progress is never expressed as a percentage of milestones; it is expressed by the status terms in `AGENTS.md` and by the evidence in `PROJECT_STATUS.md`.
+Last updated: 2026-12-03. Everything in this file is **Planned** unless `PROJECT_STATUS.md` says otherwise. Nothing here is a promise of delivery dates. Progress is expressed by the status terms in `AGENTS.md` and by the evidence in `PROJECT_STATUS.md`. Where a number is needed, `docs/PROGRESS.md` defines it: the share of a milestone's acceptance criteria that are met, always written as "n of m" together with the method. There is no overall project percentage, because the criteria for later work are not defined yet.
 
 ## Principles
 

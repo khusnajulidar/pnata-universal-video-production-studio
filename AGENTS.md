@@ -48,8 +48,10 @@ Use these terms precisely and never merge them:
 
 The project owner is not a professional programmer and values accuracy over speed. The owner usually writes in Indonesian: reply in the language the owner uses. Repository documents are written in English.
 
-- Give explicit Windows CMD commands, and state the folder, the purpose and the expected output.
-- Give one step at a time when the result of a step decides the next one, and ask for the output before continuing.
+- Do the work yourself when your environment allows it: read the repository, create and edit files, run the checks and tests your environment can run, analyze failures, update documentation and prepare commits. At the start of a session, check what your environment can really do and never claim access you do not have. Do not hand the owner commands for work you can do yourself.
+- Ask the owner for a local action only when it truly needs the owner's computer (for example running the tests on Windows). Explain why, give one action, put each command in its own code block, state the folder and the expected output, and ask for the output before the next step. Read-only checks that do not depend on each other may be chained in one block.
+- Push only after the owner has seen a summary of the diff and approved that specific push, and only to the working branch. If your environment cannot write to the repository, give the owner the changed files as downloads with dated names and the CMD steps instead. Never push to `main`, never force-push.
+- Report progress as `docs/PROGRESS.md` defines.
 - Make low-risk creative and technical decisions yourself. Confirm decisions that are risky, unclear or that affect substance.
 - Do not ask many small questions that a professional could decide.
 
@@ -59,4 +61,4 @@ The project owner is not a professional programmer and values accuracy over spee
 - `profiles/`: production profiles and their quality gates.
 - `references/`, `templates/`, `adapters/`, `docs/`: supporting material.
 - `engine/`: the Python rendering engine, schemas, tests and examples. See `engine/README.md` and `engine/V0.3_SPEC.md`.
-- `PROJECT_STATUS.md`: current verified status. `ROADMAP.md`: planned work. `HANDOFF.md`: how to continue the project.
+- `PROJECT_STATUS.md`: current verified status. `ROADMAP.md`: planned work. `HANDOFF.md`: how to continue the project. `docs/PROGRESS.md`: how progress is counted and the current criteria checklist.
